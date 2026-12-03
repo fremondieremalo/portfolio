@@ -298,5 +298,19 @@
 </footer>
 
 <script src="./assets/script.js"></script>
+<script>
+(function () {
+  var links = document.querySelectorAll('.links a');
+  function check() {
+    links.forEach(function (a) {
+      a.classList.remove('fade');
+      if (a.scrollWidth > a.clientWidth + 1) a.classList.add('fade');
+    });
+  }
+  window.addEventListener('resize', check);
+  window.addEventListener('load', check);
+  check();
+})();
+</script>
 </body>
 </html>
